@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/globo", "destination": "/index.html" }
+  ]
+}
