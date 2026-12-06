@@ -1,13 +1,17 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import Globe3DDemo from "./components/3d-globe-demo";
-import { ScipGlobe3D } from "./components/ScipGlobe3D";
+import { GlobeGhostLoader } from "./components/GhostLoaders";
 import { DIRECTORY_HTML } from "./legacy/directoryMarkup";
 import {
   initDirectory,
   type DirectoryController,
   type GlobeSyncPayload,
 } from "./legacy/initDirectory";
+
+const Globe3DDemo = lazy(() => import("./components/3d-globe-demo"));
+const ScipGlobe3D = lazy(() =>
+  import("./components/ScipGlobe3D").then((m) => ({ default: m.ScipGlobe3D })),
+);
 
 function isStandaloneGlobeRoute() {
   return window.location.pathname === "/globo" || window.location.hash === "#globo";
@@ -52,7 +56,11 @@ export default function App() {
   }, [standaloneGlobe]);
 
   if (standaloneGlobe) {
-    return <Globe3DDemo />;
+    return (
+      <Suspense fallback={<GlobeGhostLoader fullscreen />}>
+        <Globe3DDemo />
+      </Suspense>
+    );
   }
 
   return (
@@ -60,11 +68,13 @@ export default function App() {
       <div ref={hostRef} />
       {globeMountEl && globeState.active
         ? createPortal(
-            <ScipGlobe3D
-              suppliers={globeState.suppliers}
-              countryMeta={globeState.countryMeta}
-              onSelectSupplier={(id) => controllerRef.current?.selectSupplier(id)}
-            />,
+            <Suspense fallback={<GlobeGhostLoader />}>
+              <ScipGlobe3D
+                suppliers={globeState.suppliers}
+                countryMeta={globeState.countryMeta}
+                onSelectSupplier={(id) => controllerRef.current?.selectSupplier(id)}
+              />
+            </Suspense>,
             globeMountEl,
           )
         : null}
