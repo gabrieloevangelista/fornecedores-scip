@@ -19,6 +19,8 @@ color-scheme:dark;
 --warning:#fbbf24;
 --error:#f87171;
 --chart-2:#06b6d4;
+--scrollbar-thumb:#64748b;
+--scrollbar-track:#0e1524;
 --row-py:0.85rem;
 --card-p:1.2rem;
 font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif;
@@ -43,6 +45,8 @@ color-scheme:light;
 --warning:#d97706;
 --error:#dc2626;
 --chart-2:#0891b2;
+--scrollbar-thumb:#64748b;
+--scrollbar-track:#e2e8f0;
 }
 :root[data-density="compact"]{--row-py:0.55rem;--card-p:0.9rem}
 :root[data-density="spacious"]{--row-py:1.1rem;--card-p:1.45rem}
@@ -310,3 +314,60 @@ position:absolute;
 border-radius:9999px;
 }
 
+/* CUSTOM SCROLLBARS (Standard + High-Contrast + WebKit Fallback) */
+:root,
+.table-wrapper,
+.Drawer-sheet,
+dialog.modal-glass .overflow-y-auto,
+#main-workspace{
+scrollbar-width:thin;
+scrollbar-color:var(--scrollbar-thumb) var(--scrollbar-track);
+}
+@media (prefers-contrast: more){
+:root{
+--scrollbar-thumb:#ffffff;
+--scrollbar-track:#000000;
+}
+:root[data-theme="light"]{
+--scrollbar-thumb:#000000;
+--scrollbar-track:#ffffff;
+}
+}
+@supports not (scrollbar-color: auto){
+:root,
+.table-wrapper,
+.Drawer-sheet,
+dialog.modal-glass .overflow-y-auto,
+#main-workspace{
+scrollbar-width:auto;
+}
+:root::-webkit-scrollbar,
+.table-wrapper::-webkit-scrollbar,
+.Drawer-sheet::-webkit-scrollbar,
+dialog.modal-glass .overflow-y-auto::-webkit-scrollbar,
+#main-workspace::-webkit-scrollbar{
+width:8px;
+height:8px;
+}
+:root::-webkit-scrollbar-track,
+.table-wrapper::-webkit-scrollbar-track,
+.Drawer-sheet::-webkit-scrollbar-track,
+dialog.modal-glass .overflow-y-auto::-webkit-scrollbar-track,
+#main-workspace::-webkit-scrollbar-track{
+background:var(--scrollbar-track);
+border-radius:9999px;
+}
+:root::-webkit-scrollbar-thumb,
+.table-wrapper::-webkit-scrollbar-thumb,
+.Drawer-sheet::-webkit-scrollbar-thumb,
+dialog.modal-glass .overflow-y-auto::-webkit-scrollbar-thumb,
+#main-workspace::-webkit-scrollbar-thumb{
+background:var(--scrollbar-thumb);
+border-radius:9999px;
+border:2px solid var(--scrollbar-track);
+}
+:root::-webkit-scrollbar-corner,
+.table-wrapper::-webkit-scrollbar-corner{
+background:var(--scrollbar-track);
+}
+}
